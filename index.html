@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Predictor</title>
+    <style>
+        body{font-family:Arial; padding:20px; background:#f2f2f2}
+      .box{background:white; padding:20px; border-radius:10px; max-width:600px; margin:auto}
+        input{width:95%; padding:8px; margin:5px 0}
+        button{background:green; color:white; padding:10px 20px; border:none; cursor:pointer; width:100%}
+        h3{color:blue; text-align:center}
+        label{font-weight:bold; font-size:12px}
+    </style>
+</head>
+<body>
+<div class="box">
+<h2>Bank Loan Approval Predictor</h2>
+<form method="POST">
+    {% for feature in features %}
+        <label>{{feature}}</label><br>
+        <input name="{{feature}}" type="number" step="any" value="0" required><br>
+    {% endfor %}
+    <button type="submit">Predict</button>
+</form>
+{% if prediction %}<h3>Result: {{ prediction }}</h3>{% endif %}
+</div>
+</body>
+</html>
